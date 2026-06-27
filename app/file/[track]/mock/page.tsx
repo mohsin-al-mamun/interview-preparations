@@ -1,0 +1,26 @@
+import { notFound } from "next/navigation";
+import { jsQuestions } from "@/data/questions/js";
+import { reactQuestions } from "@/data/questions/react";
+import { MockView } from "@/components/MockView";
+
+const FILES = {
+  js: { label: "The JS File", fileNo: "01", questions: jsQuestions },
+  react: { label: "The React File", fileNo: "02", questions: reactQuestions },
+} as const;
+
+type Track = keyof typeof FILES;
+
+export function generateStaticParams() {
+  return Object.keys(FILES).map((track) => ({ track }));
+}
+
+export default async function MockPage({
+  params,
+}: {
+  params: Promise<{ track: string }>;
+}) {
+  const { track } = await params;
+  if (!(track in FILES)) notFound();
+  const { label, fileNo, questions } = FILES[track as Track];
+  return <MockView track={track as Track} questions={questions} label={label} fileNo={fileNo} />;
+}
