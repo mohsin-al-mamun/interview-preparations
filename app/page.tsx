@@ -5,6 +5,7 @@ import { jsQuestions } from "@/data/questions/js";
 import { reactQuestions } from "@/data/questions/react";
 import { typescriptQuestions } from "@/data/questions/typescript";
 import { htmlQuestions } from "@/data/questions/html";
+import { cssQuestions } from "@/data/questions/css";
 
 const mono: React.CSSProperties = { fontFamily: "var(--font-mono), monospace" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-spectral), serif" };
@@ -25,6 +26,7 @@ export default function Home() {
   const reactTotal = reactQuestions.length;
   const tsTotal = typescriptQuestions.length;
   const htmlTotal = htmlQuestions.length;
+  const cssTotal = cssQuestions.length;
 
   return (
     <div style={pageStyle}>
@@ -89,6 +91,17 @@ export default function Home() {
           }}>
             <span style={{ width: 6, height: 6, border: "1px solid var(--text-3)", borderRadius: "50%", display: "inline-block" }} />
             HTML File
+          </Link>
+          <Link href="/file/css" style={{
+            textDecoration: "none",
+            padding: "10px 20px 9px",
+            background: "var(--surface-tab)", border: "1px solid var(--border-med)", borderBottom: "none",
+            borderRadius: "7px 7px 0 0", ...mono, fontSize: 10.5, letterSpacing: "0.14em",
+            textTransform: "uppercase", color: "var(--text-3)",
+            display: "flex", alignItems: "center", gap: 8,
+          }}>
+            <span style={{ width: 6, height: 6, border: "1px solid var(--text-3)", borderRadius: "50%", display: "inline-block", transform: "rotate(45deg)" }} />
+            CSS File
           </Link>
           <div style={{
             padding: "10px 18px 9px",
@@ -159,11 +172,11 @@ export default function Home() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: "1px solid var(--border-heavy)", paddingBottom: 18, marginBottom: 32 }}>
             <div>
               <div style={{ ...mono, fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--text-4)", marginBottom: 8 }}>Active Files</div>
-              <h2 style={{ ...display, fontWeight: 600, fontSize: 36, margin: 0, color: "var(--fg)" }}>Four files open</h2>
+              <h2 style={{ ...display, fontWeight: 600, fontSize: 36, margin: 0, color: "var(--fg)" }}>Five files open</h2>
             </div>
             <div style={{ ...mono, fontSize: 11, color: "var(--text-4)" }}>more filed under &ldquo;+ Add Topic&rdquo; later</div>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20 }}>
             <FileCard
               href="/file/js"
               track="js"
@@ -199,6 +212,15 @@ export default function Home() {
               description="Semantic markup, accessibility, forms, browser rendering, CORS, storage, performance — the foundational layer most candidates assume and never study."
               total={htmlTotal}
               animDelay=".34s"
+            />
+            <FileCard
+              href="/file/css"
+              track="css"
+              label="The CSS File"
+              fileNo="05"
+              description="Box model, specificity, flexbox, grid, positioning, stacking contexts, animations, and modern CSS — the visual layer most devs know just well enough to struggle."
+              total={cssTotal}
+              animDelay=".42s"
             />
           </div>
         </div>
@@ -256,12 +278,13 @@ export default function Home() {
 function FileCard({
   href, track, label, fileNo, description, total, animDelay,
 }: {
-  href: string; track: "js" | "react" | "typescript" | "html"; label: string; fileNo: string;
+  href: string; track: "js" | "react" | "typescript" | "html" | "css"; label: string; fileNo: string;
   description: string; total: number; animDelay: string;
 }) {
   const isJs = track === "js";
   const isTs = track === "typescript";
   const isHtml = track === "html";
+  const isCss = track === "css";
 
   return (
     <Link href={href} style={{
@@ -280,9 +303,11 @@ function FileCard({
             ? <span style={{ width: 7, height: 7, background: "var(--fg)", display: "inline-block", transform: "rotate(45deg)" }} />
             : isHtml
             ? <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", display: "inline-block" }} />
+            : isCss
+            ? <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", display: "inline-block", transform: "rotate(45deg) scale(0.85)" }} />
             : <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", borderRadius: "50%", display: "inline-block" }} />
           }
-          {isJs ? "JavaScript" : isTs ? "TypeScript" : isHtml ? "HTML" : "React"}
+          {isJs ? "JavaScript" : isTs ? "TypeScript" : isHtml ? "HTML" : isCss ? "CSS" : "React"}
         </div>
         <div style={{ ...mono, fontSize: 10.5, color: "var(--text-4)" }}>File {fileNo}</div>
       </div>
