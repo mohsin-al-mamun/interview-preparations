@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { jsQuestions } from "@/data/questions/js";
 import { reactQuestions } from "@/data/questions/react";
+import { typescriptQuestions } from "@/data/questions/typescript";
 import { FlashcardView } from "@/components/FlashcardView";
 
 const FILES = {
   js: { label: "The JS File", fileNo: "01", questions: jsQuestions },
   react: { label: "The React File", fileNo: "02", questions: reactQuestions },
+  typescript: { label: "The TypeScript File", fileNo: "03", questions: typescriptQuestions },
 } as const;
 
 type Track = keyof typeof FILES;

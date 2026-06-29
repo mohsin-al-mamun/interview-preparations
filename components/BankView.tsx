@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Question } from "@/data/questions/types";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-type Track = "js" | "react";
+type Track = "js" | "react" | "typescript";
 type Tier = "surface" | "midground" | "bedrock";
 type Status = "all" | "declassified" | "unverified";
 

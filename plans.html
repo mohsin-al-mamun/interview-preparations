@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Dossier — Interview Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      background: #e9e8e4;
+      color: #2c2b29;
+      font-family: 'Spectral', serif;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(1200px 680px at 50% -10%, rgba(255,255,255,0.7), transparent 60%),
+        repeating-linear-gradient(0deg, rgba(20,20,20,0.012) 0 1px, transparent 1px 4px);
+      padding-bottom: 80px;
+    }
+
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .display { font-family: 'Cormorant Garamond', serif; }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+
+    /* top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0 0;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #161514;
+    }
+    .topbar-dot {
+      width: 8px; height: 8px;
+      background: #161514;
+      display: inline-block;
+      margin-right: 10px;
+    }
+    .topbar-right { color: #a09f99; }
+
+    /* hero card */
+    .hero {
+      margin-top: 28px;
+      background: #ffffff;
+      border: 1px solid rgba(20,20,20,0.14);
+      border-radius: 10px;
+      box-shadow: 0 34px 70px -38px rgba(20,20,20,0.4);
+      overflow: hidden;
+    }
+    .hero-stripe {
+      height: 4px;
+      background: repeating-linear-gradient(90deg, #161514 0 18px, transparent 18px 30px);
+      opacity: 0.85;
+    }
+    .hero-body { padding: 44px 52px 48px; }
+    .hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #86857f;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.008em;
+      color: #161514;
+      margin: 0 0 18px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #5b5a57;
+      max-width: 520px;
+      margin: 0;
+    }
+
+    /* stats row */
+    .stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(20,20,20,0.12);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: #161514;
+    }
+    .stat-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a09f99;
+      margin-top: 2px;
+    }
+    .stat-bar-wrap {
+      flex: 1;
+      align-self: center;
+    }
+    .stat-bar-bg {
+      height: 5px;
+      background: rgba(20,20,20,0.10);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .stat-bar-fill {
+      height: 100%;
+      width: 9.5%; /* 2 of 21 done */
+      background: #161514;
+      border-radius: 3px;
+    }
+
+    /* roadmap list */
+    .section {
+      margin-top: 52px;
+      padding: 0 4px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(20,20,20,0.18);
+      margin-bottom: 16px;
+    }
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a09f99;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: #161514;
+      margin: 0;
+    }
+
+    .topic-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .topic {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 20px;
+      background: #fbfbf9;
+      border: 1px solid rgba(20,20,20,0.13);
+      border-radius: 4px;
+    }
+    .topic.done {
+      background: #ffffff;
+      border-color: rgba(20,20,20,0.10);
+    }
+    .topic-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: #a09f99;
+      width: 24px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+    .topic-status {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+    }
+    .topic-status.done-dot {
+      background: #161514;
+      border-radius: 50%;
+    }
+    .topic-status.pending-dot {
+      border: 1.5px solid rgba(20,20,20,0.32);
+      border-radius: 50%;
+    }
+    .topic-name {
+      flex: 1;
+      font-family: 'Spectral', serif;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #2c2b29;
+    }
+    .topic-name.muted { color: #86857f; font-weight: 400; }
+    .topic-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .badge-done {
+      background: #161514;
+      color: #f4f3ef;
+    }
+    .badge-next {
+      border: 1px solid rgba(20,20,20,0.22);
+      color: #86857f;
+    }
+    .badge-planned {
+      border: 1px dashed rgba(20,20,20,0.18);
+      color: #a09f99;
+    }
+
+    /* category dividers */
+    .cat-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #86857f;
+      padding: 20px 20px 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cat-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(20,20,20,0.12);
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(20,20,20,0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #a09f99;
+    }
+    .footer strong { color: #161514; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- top bar -->
+    <div class="topbar">
+      <div><span class="topbar-dot"></span>The Dossier</div>
+      <div class="topbar-right mono" style="font-size:10px; letter-spacing:0.18em;">Confidential · Eyes Only</div>
+    </div>
+
+    <!-- hero -->
+    <div class="hero">
+      <div class="hero-stripe"></div>
+      <div class="hero-body">
+        <div class="hero-label mono">File Plan · Interview Roadmap</div>
+        <h1 class="hero-title display">The <em style="font-style:italic;">Roadmap</em>.</h1>
+        <p class="hero-sub">
+          22 topics. Filed in order of interview frequency and dependency.
+          Two down, twenty to go — work through each file until every entry is declassified.
+        </p>
+        <div class="stats">
+          <div>
+            <div class="stat-num display">3</div>
+            <div class="stat-label mono">Completed</div>
+          </div>
+          <div>
+            <div class="stat-num display">19</div>
+            <div class="stat-label mono">Remaining</div>
+          </div>
+          <div>
+            <div class="stat-num display">22</div>
+            <div class="stat-label mono">Total Files</div>
+          </div>
+          <div class="stat-bar-wrap">
+            <div class="stat-bar-bg">
+              <div class="stat-bar-fill" style="width:13.6%"></div>
+            </div>
+            <div class="mono" style="font-size:9.5px; color:#a09f99; margin-top:6px; letter-spacing:0.1em; text-transform:uppercase;">3 / 22 filed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- roadmap -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-label mono">Active Roadmap</div>
+        <h2 class="section-title display">22 Files</h2>
+      </div>
+
+      <div class="topic-list">
+
+        <div class="cat-label">Core Language</div>
+
+        <div class="topic done">
+          <span class="topic-num mono">01</span>
+          <span class="topic-status done-dot"></span>
+          <span class="topic-name">JavaScript</span>
+          <span class="topic-badge badge-done mono">Done · 60 entries</span>
+        </div>
+
+        <div class="topic done">
+          <span class="topic-num mono">02</span>
+          <span class="topic-status done-dot"></span>
+          <span class="topic-name">React</span>
+          <span class="topic-badge badge-done mono">Done · 38 entries</span>
+        </div>
+
+        <div class="topic done">
+          <span class="topic-num mono">03</span>
+          <span class="topic-status done-dot"></span>
+          <span class="topic-name">TypeScript</span>
+          <span class="topic-badge badge-done mono">Done · 45 entries</span>
+        </div>
+
+        <div class="cat-label">Frontend Foundations</div>
+
+        <div class="topic">
+          <span class="topic-num mono">04</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">HTML</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">05</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">CSS</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">06</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Browser &amp; Web Fundamentals</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="cat-label">Backend & Runtime</div>
+
+        <div class="topic">
+          <span class="topic-num mono">07</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Node.js</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">08</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Express.js</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">09</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">REST API</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">10</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Authentication &amp; Security</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="cat-label">Tooling & DevOps</div>
+
+        <div class="topic">
+          <span class="topic-num mono">11</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Git &amp; GitHub</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">12</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Docker</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="cat-label">Frameworks & Databases</div>
+
+        <div class="topic">
+          <span class="topic-num mono">13</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Next.js</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">14</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">SQL</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">15</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">MongoDB</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="cat-label">Quality & Testing</div>
+
+        <div class="topic">
+          <span class="topic-num mono">16</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Testing — Jest, RTL, Playwright</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="cat-label">Systems & Infrastructure</div>
+
+        <div class="topic">
+          <span class="topic-num mono">17</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Linux</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="cat-label">Senior Rounds</div>
+
+        <div class="topic">
+          <span class="topic-num mono">18</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Performance Optimization</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">19</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Frontend System Design</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="cat-label">Interview Process</div>
+
+        <div class="topic">
+          <span class="topic-num mono">20</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">HR Interview Questions</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">21</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Coding Challenges</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">22</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Machine Coding Challenges</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- footer -->
+    <div class="footer">
+      <div>Status: <strong>case active</strong></div>
+      <div class="mono">the dossier — interview roadmap</div>
+    </div>
+
+  </div>
+</body>
+</html>

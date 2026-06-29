@@ -3,6 +3,7 @@ import { DemoCard } from "@/components/DemoCard";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { jsQuestions } from "@/data/questions/js";
 import { reactQuestions } from "@/data/questions/react";
+import { typescriptQuestions } from "@/data/questions/typescript";
 
 const mono: React.CSSProperties = { fontFamily: "var(--font-mono), monospace" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-spectral), serif" };
@@ -21,6 +22,7 @@ const pageStyle: React.CSSProperties = {
 export default function Home() {
   const jsTotal = jsQuestions.length;
   const reactTotal = reactQuestions.length;
+  const tsTotal = typescriptQuestions.length;
 
   return (
     <div style={pageStyle}>
@@ -63,6 +65,17 @@ export default function Home() {
           }}>
             <span style={{ width: 6, height: 6, border: "1px solid var(--text-3)", borderRadius: "50%", display: "inline-block" }} />
             React File
+          </Link>
+          <Link href="/file/typescript" style={{
+            textDecoration: "none",
+            padding: "10px 20px 9px",
+            background: "var(--surface-tab)", border: "1px solid var(--border-med)", borderBottom: "none",
+            borderRadius: "7px 7px 0 0", ...mono, fontSize: 10.5, letterSpacing: "0.14em",
+            textTransform: "uppercase", color: "var(--text-3)",
+            display: "flex", alignItems: "center", gap: 8,
+          }}>
+            <span style={{ width: 6, height: 6, border: "1px solid var(--text-3)", display: "inline-block" }} />
+            TS File
           </Link>
           <div style={{
             padding: "10px 18px 9px",
@@ -133,11 +146,11 @@ export default function Home() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: "1px solid var(--border-heavy)", paddingBottom: 18, marginBottom: 32 }}>
             <div>
               <div style={{ ...mono, fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--text-4)", marginBottom: 8 }}>Active Files</div>
-              <h2 style={{ ...display, fontWeight: 600, fontSize: 36, margin: 0, color: "var(--fg)" }}>Two files open</h2>
+              <h2 style={{ ...display, fontWeight: 600, fontSize: 36, margin: 0, color: "var(--fg)" }}>Three files open</h2>
             </div>
             <div style={{ ...mono, fontSize: 11, color: "var(--text-4)" }}>more filed under &ldquo;+ Add Topic&rdquo; later</div>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20 }}>
             <FileCard
               href="/file/js"
               track="js"
@@ -155,6 +168,15 @@ export default function Home() {
               description="Hooks, reconciliation, render behavior, state patterns, performance — the questions that expose surface-level React knowledge fast."
               total={reactTotal}
               animDelay=".18s"
+            />
+            <FileCard
+              href="/file/typescript"
+              track="typescript"
+              label="The TypeScript File"
+              fileNo="03"
+              description="Type system, generics, narrowing, utility types, mapped and conditional types — the layer that separates JS devs from TS devs in every interview."
+              total={tsTotal}
+              animDelay=".26s"
             />
           </div>
         </div>
@@ -212,10 +234,11 @@ export default function Home() {
 function FileCard({
   href, track, label, fileNo, description, total, animDelay,
 }: {
-  href: string; track: "js" | "react"; label: string; fileNo: string;
+  href: string; track: "js" | "react" | "typescript"; label: string; fileNo: string;
   description: string; total: number; animDelay: string;
 }) {
   const isJs = track === "js";
+  const isTs = track === "typescript";
 
   return (
     <Link href={href} style={{
@@ -230,9 +253,11 @@ function FileCard({
         <div style={{ display: "flex", alignItems: "center", gap: 9, ...mono, fontSize: 10.5, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--text-2)" }}>
           {isJs
             ? <span style={{ width: 7, height: 7, background: "var(--fg)", display: "inline-block" }} />
+            : isTs
+            ? <span style={{ width: 7, height: 7, background: "var(--fg)", display: "inline-block", transform: "rotate(45deg)" }} />
             : <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", borderRadius: "50%", display: "inline-block" }} />
           }
-          {isJs ? "JavaScript" : "React"}
+          {isJs ? "JavaScript" : isTs ? "TypeScript" : "React"}
         </div>
         <div style={{ ...mono, fontSize: 10.5, color: "var(--text-4)" }}>File {fileNo}</div>
       </div>
