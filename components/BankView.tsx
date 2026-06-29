@@ -131,15 +131,114 @@ function QuestionRow({
 
       {/* expanded answer */}
       {isOpen && (
-        <div style={{ padding: "6px 22px 20px 46px", borderTop: "1px solid var(--border-sub)", animation: "fadeIn .3s ease both" }}>
-          <div style={{ ...mono, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--text-4)", margin: "14px 0 10px" }}>
+        <div style={{ padding: "6px 22px 24px 46px", borderTop: "1px solid var(--border-sub)", animation: "fadeIn .3s ease both" }}>
+
+          {/* quick answer callout */}
+          {q.quickAnswer && (
+            <div style={{ margin: "16px 0 0", padding: "11px 16px", background: "var(--code-bg)", borderLeft: "3px solid var(--fg)", borderRadius: "0 3px 3px 0" }}>
+              <div style={{ ...mono, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--text-4)", marginBottom: 5 }}>Quick Answer</div>
+              <div style={{ ...serif, fontSize: 13.5, lineHeight: 1.6, color: "var(--fg)", fontWeight: 500 }}>
+                <AnswerText text={q.quickAnswer} />
+              </div>
+            </div>
+          )}
+
+          {/* full answer */}
+          <div style={{ ...mono, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--text-4)", margin: "18px 0 10px" }}>
             Answer
           </div>
           <div style={{ ...serif, fontSize: 14.5, lineHeight: 1.72, color: "var(--text-2)" }}>
             <AnswerText text={q.answer} />
           </div>
+
+          {/* example */}
+          {q.example && (
+            <>
+              <div style={{ ...mono, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--text-4)", margin: "18px 0 8px" }}>
+                Example
+              </div>
+              <pre style={{ background: "var(--pre-bg)", borderRadius: 4, padding: "12px 16px", overflowX: "auto", margin: 0, fontFamily: "var(--font-mono), monospace", fontSize: 12.5, lineHeight: 1.65, color: "var(--text)" }}>
+                <code>{q.example}</code>
+              </pre>
+            </>
+          )}
+
+          {/* output */}
+          {q.output && (
+            <>
+              <div style={{ ...mono, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--text-4)", margin: "14px 0 8px" }}>
+                Output
+              </div>
+              <pre style={{ background: "var(--pre-bg)", borderRadius: 4, padding: "12px 16px", overflowX: "auto", margin: 0, fontFamily: "var(--font-mono), monospace", fontSize: 12.5, lineHeight: 1.65, color: "var(--text-2)" }}>
+                <code>{q.output}</code>
+              </pre>
+            </>
+          )}
+
+          {/* explanation */}
+          {q.explanation && (
+            <>
+              <div style={{ ...mono, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--text-4)", margin: "18px 0 8px" }}>
+                Why it works
+              </div>
+              <div style={{ ...serif, fontSize: 14, lineHeight: 1.72, color: "var(--text-2)" }}>
+                <AnswerText text={q.explanation} />
+              </div>
+            </>
+          )}
+
+          {/* pitfall */}
+          {q.pitfall && (
+            <div style={{ margin: "16px 0 0", padding: "11px 16px", background: "var(--pre-bg)", borderLeft: "3px solid var(--text-3)", borderRadius: "0 3px 3px 0" }}>
+              <div style={{ ...mono, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--text-3)", marginBottom: 5 }}>⚠ Pitfall</div>
+              <div style={{ ...serif, fontSize: 13.5, lineHeight: 1.6, color: "var(--text-2)" }}>
+                <AnswerText text={q.pitfall} />
+              </div>
+            </div>
+          )}
+
+          {/* interviewer expectations */}
+          {q.interviewerExpectation && (
+            <>
+              <div style={{ ...mono, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--text-4)", margin: "18px 0 10px" }}>
+                Interviewer Expects
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                {(["junior", "mid", "senior"] as const).map(level => (
+                  q.interviewerExpectation![level] ? (
+                    <div key={level} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                      <span style={{ ...mono, fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-4)", flexShrink: 0, paddingTop: 2, width: 40 }}>{level}</span>
+                      <span style={{ ...serif, fontSize: 13.5, lineHeight: 1.6, color: "var(--text-2)" }}>
+                        <AnswerText text={q.interviewerExpectation![level]!} />
+                      </span>
+                    </div>
+                  ) : null
+                ))}
+              </div>
+            </>
+          )}
+
+          {/* metadata row */}
+          {(q.estimatedTime || q.interviewFrequency) && (
+            <div style={{ display: "flex", gap: 20, marginTop: 16, alignItems: "center" }}>
+              {q.estimatedTime && (
+                <div style={{ display: "flex", gap: 7, alignItems: "center" }}>
+                  <span style={{ ...mono, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--text-4)" }}>Time</span>
+                  <span style={{ ...mono, fontSize: 11, color: "var(--text-3)" }}>{q.estimatedTime}</span>
+                </div>
+              )}
+              {q.interviewFrequency && (
+                <div style={{ display: "flex", gap: 7, alignItems: "center" }}>
+                  <span style={{ ...mono, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--text-4)" }}>Frequency</span>
+                  <span style={{ ...mono, fontSize: 11, color: "var(--text-3)" }}>{q.interviewFrequency}</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* tags */}
           {q.tags && q.tags.length > 0 && (
-            <div style={{ display: "flex", gap: 7, marginTop: 14, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: 7, marginTop: 16, flexWrap: "wrap" }}>
               {q.tags.map(tag => (
                 <span key={tag} style={{
                   ...mono, fontSize: 9.5, letterSpacing: "0.08em", textTransform: "uppercase",
@@ -150,10 +249,12 @@ function QuestionRow({
               ))}
             </div>
           )}
+
+          {/* follow-up */}
           {q.followUp && q.followUp.length > 0 && (
             <div style={{ marginTop: 12, ...mono, fontSize: 9.5, color: "var(--text-4)" }}>
               <span style={{ letterSpacing: "0.1em", textTransform: "uppercase" }}>Follow-up: </span>
-              {q.followUp.join(", ")}
+              {q.followUp.join(" · ")}
             </div>
           )}
         </div>
