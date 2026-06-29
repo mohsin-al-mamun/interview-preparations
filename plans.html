@@ -197,8 +197,15 @@
       font-size: 15.5px;
       font-weight: 500;
       color: #2c2b29;
+      flex-shrink: 0;
     }
     .topic-name.muted { color: #86857f; font-weight: 400; }
+    .topic-inner { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .topic-sub {
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: #a09f99;
+    }
     .topic-badge {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 9px;
@@ -273,8 +280,8 @@
         <div class="hero-label mono">File Plan · Interview Roadmap</div>
         <h1 class="hero-title display">The <em style="font-style:italic;">Roadmap</em>.</h1>
         <p class="hero-sub">
-          22 topics. Filed in order of interview frequency and dependency.
-          Two down, twenty to go — work through each file until every entry is declassified.
+          26 topics. Filed in order of interview frequency and dependency.
+          Three down, twenty-three to go — work through each file until every entry is declassified.
         </p>
         <div class="stats">
           <div>
@@ -282,18 +289,18 @@
             <div class="stat-label mono">Completed</div>
           </div>
           <div>
-            <div class="stat-num display">19</div>
+            <div class="stat-num display">23</div>
             <div class="stat-label mono">Remaining</div>
           </div>
           <div>
-            <div class="stat-num display">22</div>
+            <div class="stat-num display">26</div>
             <div class="stat-label mono">Total Files</div>
           </div>
           <div class="stat-bar-wrap">
             <div class="stat-bar-bg">
-              <div class="stat-bar-fill" style="width:13.6%"></div>
+              <div class="stat-bar-fill" style="width:11.5%"></div>
             </div>
-            <div class="mono" style="font-size:9.5px; color:#a09f99; margin-top:6px; letter-spacing:0.1em; text-transform:uppercase;">3 / 22 filed</div>
+            <div class="mono" style="font-size:9.5px; color:#a09f99; margin-top:6px; letter-spacing:0.1em; text-transform:uppercase;">3 / 26 filed</div>
           </div>
         </div>
       </div>
@@ -303,7 +310,7 @@
     <div class="section">
       <div class="section-header">
         <div class="section-label mono">Active Roadmap</div>
-        <h2 class="section-title display">22 Files</h2>
+        <h2 class="section-title display">26 Files</h2>
       </div>
 
       <div class="topic-list">
@@ -373,69 +380,122 @@
         <div class="topic">
           <span class="topic-num mono">09</span>
           <span class="topic-status pending-dot"></span>
-          <span class="topic-name muted">REST API</span>
+          <span class="topic-name muted">REST API Design</span>
           <span class="topic-badge badge-planned mono">Planned</span>
         </div>
 
         <div class="topic">
           <span class="topic-num mono">10</span>
           <span class="topic-status pending-dot"></span>
-          <span class="topic-name muted">Authentication &amp; Security</span>
+          <span class="topic-name muted">GraphQL</span>
           <span class="topic-badge badge-planned mono">Planned</span>
         </div>
 
-        <div class="cat-label">Tooling & DevOps</div>
+        <div class="cat-label">Auth & Security</div>
 
         <div class="topic">
           <span class="topic-num mono">11</span>
           <span class="topic-status pending-dot"></span>
-          <span class="topic-name muted">Git &amp; GitHub</span>
+          <div class="topic-inner">
+            <span class="topic-name muted">Authentication &amp; Security</span>
+            <span class="topic-sub mono">Session vs JWT · OAuth · XSS/CSRF/CORS · Auth.js</span>
+          </div>
           <span class="topic-badge badge-planned mono">Planned</span>
         </div>
+
+        <div class="cat-label">Frameworks & Full Stack</div>
 
         <div class="topic">
           <span class="topic-num mono">12</span>
           <span class="topic-status pending-dot"></span>
-          <span class="topic-name muted">Docker</span>
+          <div class="topic-inner">
+            <span class="topic-name muted">Next.js &amp; SSR/SSG/ISR</span>
+            <span class="topic-sub mono">Server Components · Data Fetching · Server Actions · Middleware · App Router</span>
+          </div>
           <span class="topic-badge badge-planned mono">Planned</span>
         </div>
 
-        <div class="cat-label">Frameworks & Databases</div>
+        <div class="cat-label">Databases</div>
 
         <div class="topic">
           <span class="topic-num mono">13</span>
           <span class="topic-status pending-dot"></span>
-          <span class="topic-name muted">Next.js</span>
+          <div class="topic-inner">
+            <span class="topic-name muted">SQL &amp; PostgreSQL</span>
+            <span class="topic-sub mono">Indexes · Joins · ACID · CAP theorem · Connection pooling</span>
+          </div>
           <span class="topic-badge badge-planned mono">Planned</span>
         </div>
 
         <div class="topic">
           <span class="topic-num mono">14</span>
           <span class="topic-status pending-dot"></span>
-          <span class="topic-name muted">SQL</span>
+          <span class="topic-name muted">MongoDB</span>
           <span class="topic-badge badge-planned mono">Planned</span>
         </div>
 
         <div class="topic">
           <span class="topic-num mono">15</span>
           <span class="topic-status pending-dot"></span>
-          <span class="topic-name muted">MongoDB</span>
+          <div class="topic-inner">
+            <span class="topic-name muted">Prisma &amp; ORMs</span>
+            <span class="topic-sub mono">Schema design · Relations · Migrations · N+1 problem</span>
+          </div>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">16</span>
+          <span class="topic-status pending-dot"></span>
+          <div class="topic-inner">
+            <span class="topic-name muted">Redis &amp; Caching</span>
+            <span class="topic-sub mono">In-memory store · Cache strategies · Session storage · Serverless pooling</span>
+          </div>
           <span class="topic-badge badge-planned mono">Planned</span>
         </div>
 
         <div class="cat-label">Quality & Testing</div>
 
         <div class="topic">
-          <span class="topic-num mono">16</span>
+          <span class="topic-num mono">17</span>
           <span class="topic-status pending-dot"></span>
-          <span class="topic-name muted">Testing — Jest, RTL, Playwright</span>
+          <div class="topic-inner">
+            <span class="topic-name muted">Testing — Jest, RTL, Playwright</span>
+            <span class="topic-sub mono">Testing pyramid · Component testing · E2E · Mocking async state</span>
+          </div>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="cat-label">Tooling & DevOps</div>
+
+        <div class="topic">
+          <span class="topic-num mono">18</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Git &amp; GitHub</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">19</span>
+          <span class="topic-status pending-dot"></span>
+          <span class="topic-name muted">Docker</span>
+          <span class="topic-badge badge-planned mono">Planned</span>
+        </div>
+
+        <div class="topic">
+          <span class="topic-num mono">20</span>
+          <span class="topic-status pending-dot"></span>
+          <div class="topic-inner">
+            <span class="topic-name muted">CI/CD &amp; GitHub Actions</span>
+            <span class="topic-sub mono">Automated test &amp; deploy pipelines · Environments · Secrets</span>
+          </div>
           <span class="topic-badge badge-planned mono">Planned</span>
         </div>
 
         <div class="cat-label">Systems & Infrastructure</div>
 
         <div class="topic">
-          <span class="topic-num mono">17</span>
+          <span class="topic-num mono">21</span>
           <span class="topic-status pending-dot"></span>
           <span class="topic-name muted">Linux</span>
           <span class="topic-badge badge-planned mono">Planned</span>
@@ -444,14 +504,14 @@
         <div class="cat-label">Senior Rounds</div>
 
         <div class="topic">
-          <span class="topic-num mono">18</span>
+          <span class="topic-num mono">22</span>
           <span class="topic-status pending-dot"></span>
           <span class="topic-name muted">Performance Optimization</span>
           <span class="topic-badge badge-planned mono">Planned</span>
         </div>
 
         <div class="topic">
-          <span class="topic-num mono">19</span>
+          <span class="topic-num mono">23</span>
           <span class="topic-status pending-dot"></span>
           <span class="topic-name muted">Frontend System Design</span>
           <span class="topic-badge badge-planned mono">Planned</span>
@@ -460,21 +520,21 @@
         <div class="cat-label">Interview Process</div>
 
         <div class="topic">
-          <span class="topic-num mono">20</span>
+          <span class="topic-num mono">24</span>
           <span class="topic-status pending-dot"></span>
           <span class="topic-name muted">HR Interview Questions</span>
           <span class="topic-badge badge-planned mono">Planned</span>
         </div>
 
         <div class="topic">
-          <span class="topic-num mono">21</span>
+          <span class="topic-num mono">25</span>
           <span class="topic-status pending-dot"></span>
           <span class="topic-name muted">Coding Challenges</span>
           <span class="topic-badge badge-planned mono">Planned</span>
         </div>
 
         <div class="topic">
-          <span class="topic-num mono">22</span>
+          <span class="topic-num mono">26</span>
           <span class="topic-status pending-dot"></span>
           <span class="topic-name muted">Machine Coding Challenges</span>
           <span class="topic-badge badge-planned mono">Planned</span>
