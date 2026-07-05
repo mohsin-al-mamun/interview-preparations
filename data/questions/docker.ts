@@ -1643,10 +1643,10 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64
           tags: |
-            ${{ env.ECR_REGISTRY }}/my-api:${{ github.sha }}
-            ${{ env.ECR_REGISTRY }}/my-api:latest
-          cache-from: type=registry,ref=${{ env.ECR_REGISTRY }}/my-api:cache
-          cache-to: type=registry,ref=${{ env.ECR_REGISTRY }}/my-api:cache,mode=max
+            \${{ env.ECR_REGISTRY }}/my-api:\${{ github.sha }}
+            \${{ env.ECR_REGISTRY }}/my-api:latest
+          cache-from: type=registry,ref=\${{ env.ECR_REGISTRY }}/my-api:cache
+          cache-to: type=registry,ref=\${{ env.ECR_REGISTRY }}/my-api:cache,mode=max
 
 # Dockerfile with test stage
 FROM node:18-alpine AS deps
