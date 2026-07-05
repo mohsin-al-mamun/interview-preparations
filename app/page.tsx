@@ -8,6 +8,7 @@ import { htmlQuestions } from "@/data/questions/html";
 import { cssQuestions } from "@/data/questions/css";
 import { browserQuestions } from "@/data/questions/browser";
 import { nodeQuestions } from "@/data/questions/node";
+import { dockerQuestions } from "@/data/questions/docker";
 
 const mono: React.CSSProperties = { fontFamily: "var(--font-mono), monospace" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-spectral), serif" };
@@ -31,6 +32,7 @@ export default function Home() {
   const cssTotal = cssQuestions.length;
   const browserTotal = browserQuestions.length;
   const nodeTotal = nodeQuestions.length;
+  const dockerTotal = dockerQuestions.length;
 
   return (
     <div style={pageStyle}>
@@ -129,6 +131,17 @@ export default function Home() {
             <span style={{ width: 6, height: 6, border: "1px solid var(--text-3)", borderRadius: "1px", display: "inline-block" }} />
             Node File
           </Link>
+          <Link href="/file/docker" style={{
+            textDecoration: "none",
+            padding: "10px 20px 9px",
+            background: "var(--surface-tab)", border: "1px solid var(--border-med)", borderBottom: "none",
+            borderRadius: "7px 7px 0 0", ...mono, fontSize: 10.5, letterSpacing: "0.14em",
+            textTransform: "uppercase", color: "var(--text-3)",
+            display: "flex", alignItems: "center", gap: 8,
+          }}>
+            <span style={{ width: 6, height: 6, border: "1px solid var(--text-3)", borderRadius: "50%", display: "inline-block", borderStyle: "dashed" }} />
+            Docker File
+          </Link>
           <div style={{
             padding: "10px 18px 9px",
             background: "transparent", border: "1px dashed var(--border-xl)", borderBottom: "none",
@@ -198,7 +211,7 @@ export default function Home() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: "1px solid var(--border-heavy)", paddingBottom: 18, marginBottom: 32 }}>
             <div>
               <div style={{ ...mono, fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--text-4)", marginBottom: 8 }}>Active Files</div>
-              <h2 style={{ ...display, fontWeight: 600, fontSize: 36, margin: 0, color: "var(--fg)" }}>Seven files open</h2>
+              <h2 style={{ ...display, fontWeight: 600, fontSize: 36, margin: 0, color: "var(--fg)" }}>Eight files open</h2>
             </div>
             <div style={{ ...mono, fontSize: 11, color: "var(--text-4)" }}>more filed under &ldquo;+ Add Topic&rdquo; later</div>
           </div>
@@ -266,6 +279,15 @@ export default function Home() {
               total={nodeTotal}
               animDelay=".58s"
             />
+            <FileCard
+              href="/file/docker"
+              track="docker"
+              label="The Docker File"
+              fileNo="19"
+              description="Images, containers, Dockerfile, volumes, networking, Compose, multi-stage builds, security, CI caching — containerization from first principles to production-ready."
+              total={dockerTotal}
+              animDelay=".66s"
+            />
           </div>
         </div>
 
@@ -322,7 +344,7 @@ export default function Home() {
 function FileCard({
   href, track, label, fileNo, description, total, animDelay,
 }: {
-  href: string; track: "js" | "react" | "typescript" | "html" | "css" | "browser" | "node"; label: string; fileNo: string;
+  href: string; track: "js" | "react" | "typescript" | "html" | "css" | "browser" | "node" | "docker"; label: string; fileNo: string;
   description: string; total: number; animDelay: string;
 }) {
   const isJs = track === "js";
@@ -331,6 +353,7 @@ function FileCard({
   const isCss = track === "css";
   const isBrowser = track === "browser";
   const isNode = track === "node";
+  const isDocker = track === "docker";
 
   return (
     <Link href={href} style={{
@@ -355,9 +378,11 @@ function FileCard({
             ? <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", borderRadius: "2px", display: "inline-block" }} />
             : isNode
             ? <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", display: "inline-block", clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)" }} />
+            : isDocker
+            ? <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", borderRadius: "50%", borderStyle: "dashed", display: "inline-block" }} />
             : <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", borderRadius: "50%", display: "inline-block" }} />
           }
-          {isJs ? "JavaScript" : isTs ? "TypeScript" : isHtml ? "HTML" : isCss ? "CSS" : isBrowser ? "Browser & Web" : isNode ? "Node.js" : "React"}
+          {isJs ? "JavaScript" : isTs ? "TypeScript" : isHtml ? "HTML" : isCss ? "CSS" : isBrowser ? "Browser & Web" : isNode ? "Node.js" : isDocker ? "Docker" : "React"}
         </div>
         <div style={{ ...mono, fontSize: 10.5, color: "var(--text-4)" }}>File {fileNo}</div>
       </div>

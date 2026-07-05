@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Question } from "@/data/questions/types";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-type Track = "js" | "react" | "typescript" | "html" | "css" | "browser" | "node";
+type Track = "js" | "react" | "typescript" | "html" | "css" | "browser" | "node" | "docker";
 type Tier = "surface" | "midground" | "bedrock";
 
 const mono: React.CSSProperties = { fontFamily: "var(--font-mono), monospace" };
