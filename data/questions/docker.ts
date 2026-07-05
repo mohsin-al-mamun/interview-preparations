@@ -471,7 +471,7 @@ services:
         BUILD_VERSION: "1.2.3"   # passes ARG
     environment:
       NODE_ENV: production
-      DATABASE_URL: ${DATABASE_URL}  # from host environment
+      DATABASE_URL: \${DATABASE_URL}  # from host environment
     env_file:
       - .env.local               # load entire file
 
@@ -658,7 +658,7 @@ services:
 # docker-compose.prod.yml (explicit for production)
 services:
   api:
-    image: registry.example.com/my-api:${TAG}   # pre-built image
+    image: registry.example.com/my-api:\${TAG}   # pre-built image
     restart: always
     deploy:
       replicas: 2
