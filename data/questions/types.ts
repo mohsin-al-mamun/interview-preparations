@@ -8,7 +8,7 @@ export type InterviewFrequency = "Very High" | "High" | "Medium" | "Low";
 
 export type Question = {
   id: string;
-  file: "js" | "react" | "typescript" | "html" | "css" | "browser";
+  file: "js" | "react" | "typescript" | "html" | "css" | "browser" | "node";
   tier: "surface" | "midground" | "bedrock";
   topic: string;
   question: string;

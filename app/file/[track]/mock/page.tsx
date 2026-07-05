@@ -5,6 +5,7 @@ import { typescriptQuestions } from "@/data/questions/typescript";
 import { htmlQuestions } from "@/data/questions/html";
 import { cssQuestions } from "@/data/questions/css";
 import { browserQuestions } from "@/data/questions/browser";
+import { nodeQuestions } from "@/data/questions/node";
 import { MockView } from "@/components/MockView";
 
 const FILES = {
@@ -14,6 +15,7 @@ const FILES = {
   html: { label: "The HTML File", fileNo: "04", questions: htmlQuestions },
   css: { label: "The CSS File", fileNo: "05", questions: cssQuestions },
   browser: { label: "The Browser File", fileNo: "06", questions: browserQuestions },
+  node: { label: "The Node.js File", fileNo: "07", questions: nodeQuestions },
 } as const;
 
 type Track = keyof typeof FILES;
