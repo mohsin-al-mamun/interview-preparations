@@ -6,6 +6,7 @@ import { reactQuestions } from "@/data/questions/react";
 import { typescriptQuestions } from "@/data/questions/typescript";
 import { htmlQuestions } from "@/data/questions/html";
 import { cssQuestions } from "@/data/questions/css";
+import { browserQuestions } from "@/data/questions/browser";
 
 const mono: React.CSSProperties = { fontFamily: "var(--font-mono), monospace" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-spectral), serif" };
@@ -27,6 +28,7 @@ export default function Home() {
   const tsTotal = typescriptQuestions.length;
   const htmlTotal = htmlQuestions.length;
   const cssTotal = cssQuestions.length;
+  const browserTotal = browserQuestions.length;
 
   return (
     <div style={pageStyle}>
@@ -103,6 +105,17 @@ export default function Home() {
             <span style={{ width: 6, height: 6, border: "1px solid var(--text-3)", borderRadius: "50%", display: "inline-block", transform: "rotate(45deg)" }} />
             CSS File
           </Link>
+          <Link href="/file/browser" style={{
+            textDecoration: "none",
+            padding: "10px 20px 9px",
+            background: "var(--surface-tab)", border: "1px solid var(--border-med)", borderBottom: "none",
+            borderRadius: "7px 7px 0 0", ...mono, fontSize: 10.5, letterSpacing: "0.14em",
+            textTransform: "uppercase", color: "var(--text-3)",
+            display: "flex", alignItems: "center", gap: 8,
+          }}>
+            <span style={{ width: 6, height: 6, border: "1px solid var(--text-3)", borderRadius: "2px", display: "inline-block" }} />
+            Browser File
+          </Link>
           <div style={{
             padding: "10px 18px 9px",
             background: "transparent", border: "1px dashed var(--border-xl)", borderBottom: "none",
@@ -172,7 +185,7 @@ export default function Home() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: "1px solid var(--border-heavy)", paddingBottom: 18, marginBottom: 32 }}>
             <div>
               <div style={{ ...mono, fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--text-4)", marginBottom: 8 }}>Active Files</div>
-              <h2 style={{ ...display, fontWeight: 600, fontSize: 36, margin: 0, color: "var(--fg)" }}>Five files open</h2>
+              <h2 style={{ ...display, fontWeight: 600, fontSize: 36, margin: 0, color: "var(--fg)" }}>Six files open</h2>
             </div>
             <div style={{ ...mono, fontSize: 11, color: "var(--text-4)" }}>more filed under &ldquo;+ Add Topic&rdquo; later</div>
           </div>
@@ -221,6 +234,15 @@ export default function Home() {
               description="Box model, specificity, flexbox, grid, positioning, stacking contexts, animations, and modern CSS — the visual layer most devs know just well enough to struggle."
               total={cssTotal}
               animDelay=".42s"
+            />
+            <FileCard
+              href="/file/browser"
+              track="browser"
+              label="The Browser File"
+              fileNo="06"
+              description="Event loop, HTTP, rendering pipeline, security, service workers, Web APIs, performance metrics — the runtime layer that ties everything together in a real interview."
+              total={browserTotal}
+              animDelay=".50s"
             />
           </div>
         </div>
@@ -278,13 +300,14 @@ export default function Home() {
 function FileCard({
   href, track, label, fileNo, description, total, animDelay,
 }: {
-  href: string; track: "js" | "react" | "typescript" | "html" | "css"; label: string; fileNo: string;
+  href: string; track: "js" | "react" | "typescript" | "html" | "css" | "browser"; label: string; fileNo: string;
   description: string; total: number; animDelay: string;
 }) {
   const isJs = track === "js";
   const isTs = track === "typescript";
   const isHtml = track === "html";
   const isCss = track === "css";
+  const isBrowser = track === "browser";
 
   return (
     <Link href={href} style={{
@@ -305,9 +328,11 @@ function FileCard({
             ? <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", display: "inline-block" }} />
             : isCss
             ? <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", display: "inline-block", transform: "rotate(45deg) scale(0.85)" }} />
+            : isBrowser
+            ? <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", borderRadius: "2px", display: "inline-block" }} />
             : <span style={{ width: 7, height: 7, border: "1.5px solid var(--text-2)", borderRadius: "50%", display: "inline-block" }} />
           }
-          {isJs ? "JavaScript" : isTs ? "TypeScript" : isHtml ? "HTML" : isCss ? "CSS" : "React"}
+          {isJs ? "JavaScript" : isTs ? "TypeScript" : isHtml ? "HTML" : isCss ? "CSS" : isBrowser ? "Browser & Web" : "React"}
         </div>
         <div style={{ ...mono, fontSize: 10.5, color: "var(--text-4)" }}>File {fileNo}</div>
       </div>
